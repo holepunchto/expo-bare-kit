@@ -48,9 +48,9 @@
   "dependencies": {
     "@expo/plist": "^0.10.1",
     "bare-bundle": "^1.12.0",
-    "bare-stow": "^0.3.11",
+    "bare-stow": "^0.4.0",
     "bare-stow-host": "^0.2.0",
-    "bare-stow-target-react-native": "^0.3.1"
+    "bare-stow-target-react-native": "^0.4.0"
   },
   "peerDependencies": {
     "expo": ">=47.0.0",
@@ -60,7 +60,7 @@
   },
   "devDependencies": {
     "bare-os": "^3.9.3",
-    "bare-stow-runtime": "^0.1.0",
+    "bare-stow-runtime": "^0.1.2",
     "brittle": "^4.5.0",
     "lunte": "^1.8.6",
     "prettier": "^3.5.2",

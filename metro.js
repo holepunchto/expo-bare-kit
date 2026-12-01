@@ -1,6 +1,6 @@
 const fs = require('fs')
 const path = require('path')
-const { fileURLToPath, pathToFileURL } = require('url')
+const { fileURLToPath } = require('url')
 const { getConfig } = require('expo/config')
 const Bundle = require('bare-bundle')
 const stow = require('bare-stow')
@@ -97,13 +97,8 @@ class Worker {
   async pack() {
     let bundle = null
 
-    for await (const artifact of stow(
-      pathToFileURL(this.entry),
-      target,
-      pathToFileURL(this.out),
-      this.options
-    )) {
-      if (artifact.base) bundle = artifact
+    for await (const artifact of stow(this.entry, target, this.out, this.options)) {
+      if (artifact.type === 'bundle') bundle = artifact
     }
 
     this._sources = sources(bundle)

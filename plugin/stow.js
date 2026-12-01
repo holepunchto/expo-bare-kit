@@ -1,4 +1,3 @@
-const { pathToFileURL } = require('url')
 const stow = require('bare-stow')
 const options = require('./options')
 const workers = require('./workers')
@@ -20,7 +19,7 @@ exports.link = async function link(config, opts) {
 
   const entries = linked.map((worker) => entry(config, worker))
 
-  for await (const _ of stow.link(entries, 'bare-kit', pathToFileURL(out), {
+  for await (const _ of stow.link(entries, 'bare-kit', out, {
     hosts,
     ...shared(linked),
     language,
@@ -47,7 +46,7 @@ exports.pack = async function pack(config, opts) {
     )
   }
 
-  for await (const _ of stow(entry(config, worker), 'bare-kit', pathToFileURL(out), {
+  for await (const _ of stow(entry(config, worker), 'bare-kit', out, {
     hosts,
     ...worker.options,
     language,
@@ -59,7 +58,7 @@ exports.pack = async function pack(config, opts) {
 }
 
 function entry(config, worker) {
-  return pathToFileURL(workers.resolve(config.modRequest.projectRoot, worker.entry).filename)
+  return workers.resolve(config.modRequest.projectRoot, worker.entry).filename
 }
 
 // The hosts of a worker span the platforms, of which the native project builds

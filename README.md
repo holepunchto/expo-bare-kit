@@ -67,10 +67,10 @@ ipc.write(b4a.from('Hello from React Native!'))
 
 ### Workers
 
-`workers` lists the entry points of the workers of the application. An entry point is a path relative to the project or, if no such file exists, a module specifier resolved from the project, such as `my-lib/worker.js`. Each worker exports a `start()` function that receives the IPC stream:
+`workers` lists the entry points of the workers of the application. An entry point is a path relative to the project or, if no such file exists, a module specifier resolved from the project, such as `my-lib/worker.js`. Each worker exports a `start()` function that receives `{ ipc }`, with the IPC stream:
 
 ```js
-module.exports = function start(ipc) {
+module.exports = function start({ ipc }) {
   ipc.on('data', (data) => ipc.write(data))
 }
 ```
@@ -208,12 +208,12 @@ Enable by setting `android.notifications` to an object. Omit or set to `null` to
 
 ## Push worker
 
-The push worker is stowed with `bare-stow` and runs in a worklet of its own when a push notification arrives. Like any other worker, it exports a `start()` function that receives the IPC stream. The payload of the notification arrives as one message of JSON, and the worker replies with one message of JSON containing the `title` and `body` to show. On iOS, the payload is the `userInfo` of the notification, including `aps`. On Android, it is the `data` of the message.
+The push worker is stowed with `bare-stow` and runs in a worklet of its own when a push notification arrives. Like any other worker, it exports a `start()` function that receives `{ ipc }`, with the IPC stream. The payload of the notification arrives as one message of JSON, and the worker replies with one message of JSON containing the `title` and `body` to show. On iOS, the payload is the `userInfo` of the notification, including `aps`. On Android, it is the `data` of the message.
 
 Example `push.js`:
 
 ```js
-module.exports = function start(ipc) {
+module.exports = function start({ ipc }) {
   ipc.on('data', (data) => {
     const payload = JSON.parse(data)
 
