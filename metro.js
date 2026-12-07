@@ -177,7 +177,17 @@ function sources({ url, base }) {
 
   const bundle = Bundle.from(JSON.parse(source.replace(/^export default /, '')))
 
-  return new Set([...bundle.keys()].map((key) => fileURLToPath(new URL('.' + key, base))))
+  return new Set(
+    [...bundle.keys()]
+      .filter((key) => !isVendored(key))
+      .map((key) => fileURLToPath(new URL('.' + key, base)))
+  )
+}
+
+// The modules that `bare-stow` brings along appear in the bundle under a
+// directory that doesn't exist on disk.
+function isVendored(key) {
+  return key.includes('/node_modules/.bare-stow/')
 }
 
 function isBare(specifier) {
